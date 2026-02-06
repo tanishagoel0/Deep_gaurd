@@ -1,0 +1,14 @@
+{
+  "file_id": "95bcfe08-b9b5-4210-ac34-9405a431d82e",
+  "filename": "Screenshot_2025-11-24-23-07-11-25_0e07108701ae5ed844ccf3a3425fcb8e.jpg",
+  "is_deepfake": false,
+  "confidence": 0.4898660480976105,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": "/static/frames/95bcfe08-b9b5-4210-ac34-9405a431d82e_heatmap.jpg",
+  "metadata": {
+    "resolution": "1080x2400",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2025-11-24T23:19:06.830256"
+}

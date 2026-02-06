@@ -1,0 +1,14 @@
+{
+  "file_id": "8accef82-7f45-4902-aaca-7cbc522dda7b",
+  "filename": "9417613.jpg",
+  "is_deepfake": false,
+  "confidence": 0.4443244934082031,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": "/static/frames/8accef82-7f45-4902-aaca-7cbc522dda7b_heatmap.jpg",
+  "metadata": {
+    "resolution": "1280x960",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2025-11-30T20:28:00.179412"
+}

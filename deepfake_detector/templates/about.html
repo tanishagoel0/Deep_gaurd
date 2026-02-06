@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}About - DeepGuard AI{% endblock %}
+
+{% block content %}
+<div class="about-section">
+    <div class="container">
+        <div class="about-hero">
+            <h1 class="gradient-text">About DeepGuard AI</h1>
+            <p class="hero-subtitle">Combating Digital Deception with Advanced AI Technology</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-card">
+                <h2>🎯 Our Mission</h2>
+                <p>DeepGuard AI is dedicated to protecting digital authenticity and combating the spread of deepfake content through cutting-edge artificial intelligence technology. Our mission is to provide accessible, accurate, and reliable deepfake detection tools to individuals, organizations, and institutions worldwide.</p>
+            </div>
+
+            <div class="about-card">
+                <h2>🤖 Technology</h2>
+                <p>Our platform leverages state-of-the-art ensemble deep learning models, combining ResNet50 and EfficientNet architectures for superior detection accuracy. Through advanced frame-by-frame analysis and sophisticated aggregation algorithms, we achieve industry-leading performance in identifying manipulated video content.</p>
+                
+                <h3>Key Features:</h3>
+                <ul>
+                    <li><strong>Ensemble Learning:</strong> Multiple AI models working together for robust predictions</li>
+                    <li><strong>Frame-Level Analysis:</strong> Detailed examination of individual video frames</li>
+                    <li><strong>Confidence Scoring:</strong> Transparent probability metrics for each prediction</li>
+                    <li><strong>Multi-Format Support:</strong> Compatible with all major video formats</li>
+                    <li><strong>Real-Time Processing:</strong> Fast analysis with immediate results</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2>⚡ How It Works</h2>
+                <ol class="process-list">
+                    <li><strong>Video Upload:</strong> Users upload suspicious videos through our secure interface</li>
+                    <li><strong>Frame Extraction:</strong> System extracts key frames at optimized intervals</li>
+                    <li><strong>AI Analysis:</strong> Each frame is analyzed by multiple deep learning models</li>
+                    <li><strong>Result Aggregation:</strong> Individual predictions are combined using weighted algorithms</li>
+                    <li><strong>Report Generation:</strong> Comprehensive analysis with downloadable reports</li>
+                </ol>
+            </div>
+
+            <div class="about-card">
+                <h2>🔒 Privacy & Security</h2>
+                <p>We take your privacy seriously. All uploaded videos are:</p>
+                <ul>
+                    <li>Processed securely on our servers</li>
+                    <li>Automatically deleted after analysis</li>
+                    <li>Never stored or shared with third parties</li>
+                    <li>Protected with industry-standard encryption</li>
+                </ul>
+            </div>
+
+            <div class="about-card">
+                <h2>📊 Technical Specifications</h2>
+                <div class="specs-grid">
+                    <div class="spec-item">
+                        <strong>Models:</strong>
+                        <span>ResNet50, EfficientNet-B0</span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>Framework:</strong>
+                        <span>PyTorch, Flask</span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>Max File Size:</strong>
+                        <span>500MB</span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>Supported Formats:</strong>
+                        <span>MP4, AVI, MOV, MKV, WebM</span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>Processing Speed:</strong>
+                        <span>Real-time</span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>Accuracy:</strong>
+                        <span>High confidence with ensemble approach</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-card">
+                <h2>👥 Team & Development</h2>
+                <p>DeepGuard AI is developed by a team of AI researchers, software engineers, and cybersecurity experts passionate about digital integrity. Our interdisciplinary approach combines expertise in computer vision, deep learning, and cybersecurity to create robust solutions.</p>
+            </div>
+
+            <div class="about-card cta-card">
+                <h2>Ready to Get Started?</h2>
+                <p>Try our deepfake detection system now and protect yourself from digital deception.</p>
+                <a href="/detect" class="btn btn-primary btn-large">Analyze a Video</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

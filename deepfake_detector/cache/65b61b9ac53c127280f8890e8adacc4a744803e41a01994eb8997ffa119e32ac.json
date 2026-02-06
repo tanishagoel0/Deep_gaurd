@@ -1,0 +1,14 @@
+{
+  "file_id": "bcc04bfe-1dc6-4b8a-93a5-6c6ddb0c002e",
+  "filename": "allah.mp3",
+  "is_deepfake": false,
+  "confidence": 0.12339500224466816,
+  "threat_level": "LOW",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": null,
+  "metadata": {
+    "type": "Audio",
+    "format": "MP3"
+  },
+  "analysis_timestamp": "2025-11-24T20:29:00.371745"
+}

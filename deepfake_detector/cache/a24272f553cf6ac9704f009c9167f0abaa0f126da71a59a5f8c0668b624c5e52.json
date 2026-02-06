@@ -1,0 +1,23 @@
+{
+  "file_id": "27e13b66-e56e-433b-98cc-bd1c1623a227",
+  "filename": "9417628.jpg",
+  "is_deepfake": false,
+  "confidence": 0.49190255999565125,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "frame_analysis": {
+    "total_frames": 1,
+    "suspicious_frames": 0,
+    "frame_confidences": [
+      0.49190255999565125
+    ],
+    "suspicious_frame_urls": []
+  },
+  "metadata": {
+    "video_duration": 0.04,
+    "fps": 25.0,
+    "resolution": "1200x675",
+    "total_frames": 1
+  },
+  "analysis_timestamp": "2025-11-20T22:13:37.451769"
+}

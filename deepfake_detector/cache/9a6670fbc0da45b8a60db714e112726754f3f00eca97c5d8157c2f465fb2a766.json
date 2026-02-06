@@ -1,0 +1,197 @@
+{
+  "file_id": "1b3f4beb-689d-4149-82d5-bad3b842cd38",
+  "filename": "videoplayback_1.webm",
+  "is_deepfake": true,
+  "confidence": 0.5071652273337046,
+  "threat_level": "MEDIUM",
+  "prediction_label": "DEEPFAKE",
+  "frame_analysis": {
+    "total_frames": 30,
+    "suspicious_frames": 24,
+    "frame_confidences": [
+      0.5114018321037292,
+      0.490739107131958,
+      0.5128540992736816,
+      0.5299527645111084,
+      0.5054603815078735,
+      0.5030914545059204,
+      0.5060730576515198,
+      0.5063245892524719,
+      0.5059099197387695,
+      0.5049232244491577,
+      0.49222853779792786,
+      0.5084525346755981,
+      0.5196582078933716,
+      0.48734351992607117,
+      0.4874361455440521,
+      0.48904311656951904,
+      0.5035167932510376,
+      0.4989897310733795,
+      0.513664960861206,
+      0.5177715420722961,
+      0.5150327682495117,
+      0.5118765234947205,
+      0.5156101584434509,
+      0.5142916440963745,
+      0.5163969993591309,
+      0.5131406784057617,
+      0.5120110511779785,
+      0.5116419792175293,
+      0.5076384544372559,
+      0.5024810433387756
+    ],
+    "suspicious_frame_urls": [
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_0.jpg",
+        "time": "00:00",
+        "confidence": 51.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_2.jpg",
+        "time": "00:02",
+        "confidence": 51.3,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_3.jpg",
+        "time": "00:03",
+        "confidence": 53.0,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_4.jpg",
+        "time": "00:04",
+        "confidence": 50.5,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_5.jpg",
+        "time": "00:05",
+        "confidence": 50.3,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_6.jpg",
+        "time": "00:06",
+        "confidence": 50.6,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_7.jpg",
+        "time": "00:07",
+        "confidence": 50.6,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_8.jpg",
+        "time": "00:08",
+        "confidence": 50.6,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_9.jpg",
+        "time": "00:09",
+        "confidence": 50.5,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_11.jpg",
+        "time": "00:11",
+        "confidence": 50.8,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_12.jpg",
+        "time": "00:12",
+        "confidence": 52.0,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_16.jpg",
+        "time": "00:16",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_18.jpg",
+        "time": "00:18",
+        "confidence": 51.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_19.jpg",
+        "time": "00:19",
+        "confidence": 51.8,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_20.jpg",
+        "time": "00:20",
+        "confidence": 51.5,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_21.jpg",
+        "time": "00:21",
+        "confidence": 51.2,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_22.jpg",
+        "time": "00:22",
+        "confidence": 51.6,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_23.jpg",
+        "time": "00:23",
+        "confidence": 51.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_24.jpg",
+        "time": "00:24",
+        "confidence": 51.6,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_25.jpg",
+        "time": "00:25",
+        "confidence": 51.3,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_26.jpg",
+        "time": "00:26",
+        "confidence": 51.2,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_27.jpg",
+        "time": "00:27",
+        "confidence": 51.2,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_28.jpg",
+        "time": "00:28",
+        "confidence": 50.8,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/1b3f4beb-689d-4149-82d5-bad3b842cd38_frame_29.jpg",
+        "time": "00:29",
+        "confidence": 50.2,
+        "isFake": true
+      }
+    ]
+  },
+  "metadata": {
+    "video_duration": 183.56666666666666,
+    "fps": 30.0,
+    "resolution": "3840x2160",
+    "total_frames": 5507
+  },
+  "analysis_timestamp": "2025-11-20T22:51:37.280896"
+}

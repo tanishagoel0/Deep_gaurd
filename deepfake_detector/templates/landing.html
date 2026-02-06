@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block title %}DeepGuard AI - Advanced Deepfake Detection{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-background"></div>
+    <div class="container hero-content">
+        <div class="hero-text">
+            <h1 class="hero-title animate-fade-in">
+                <span class="gradient-text">DeepGuard AI</span>
+            </h1>
+            <p class="hero-subtitle animate-fade-in-delay-1">
+                Advanced AI-Powered Deepfake Detection System
+            </p>
+            <p class="hero-description animate-fade-in-delay-2">
+                Protect yourself from digital deception with cutting-edge ensemble deep learning technology.
+                Upload any video and get instant, accurate deepfake analysis.
+            </p>
+            <div class="hero-buttons animate-fade-in-delay-3">
+                <a href="/detect" class="btn btn-primary btn-large">
+                    <span>Start Detection</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="/about" class="btn btn-secondary btn-large">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual animate-float">
+            <div class="hero-card">
+                <div class="scan-animation">
+                    <div class="scan-line"></div>
+                </div>
+                <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card animate-slide-up">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number" data-count="{{ stats.total_videos_analyzed }}">{{ stats.total_videos_analyzed }}</div>
+                <div class="stat-label">Videos Analyzed</div>
+            </div>
+            <div class="stat-card animate-slide-up-delay-1">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-number" data-count="{{ stats.deepfakes_detected }}">{{ stats.deepfakes_detected }}</div>
+                <div class="stat-label">Deepfakes Detected</div>
+            </div>
+            <div class="stat-card animate-slide-up-delay-2">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number" data-count="{{ stats.authentic_videos }}">{{ stats.authentic_videos }}</div>
+                <div class="stat-label">Authentic Videos</div>
+            </div>
+            <div class="stat-card animate-slide-up-delay-3">
+                <div class="stat-icon">🎬</div>
+                <div class="stat-number" data-count="{{ stats.total_frames_processed }}">{{ stats.total_frames_processed }}</div>
+                <div class="stat-label">Frames Processed</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose DeepGuard AI?</h2>
+        <p class="section-subtitle">State-of-the-art technology for reliable deepfake detection</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Ensemble AI Models</h3>
+                <p>Combines multiple deep learning architectures (ResNet50, EfficientNet) for superior accuracy and robustness.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Analysis</h3>
+                <p>Get instant results with frame-by-frame analysis and comprehensive confidence scoring.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>High Accuracy</h3>
+                <p>Advanced aggregation methods ensure reliable detection with detailed probability metrics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Detailed Reports</h3>
+                <p>Download comprehensive analysis reports with frame-level predictions and metadata.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your videos are processed securely and deleted immediately after analysis.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Multi-Format Support</h3>
+                <p>Supports MP4, AVI, MOV, MKV, WebM and more video formats up to 500MB.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">📤</div>
+                <h3>Upload Video</h3>
+                <p>Drag and drop or select your video file from any device.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">🔍</div>
+                <h3>AI Analysis</h3>
+                <p>Our ensemble models analyze frames for deepfake indicators.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">📈</div>
+                <h3>Get Results</h3>
+                <p>View detailed analysis with confidence scores and download reports.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Detect Deepfakes?</h2>
+            <p>Start analyzing videos with our advanced AI technology now.</p>
+            <a href="/detect" class="btn btn-primary btn-large">Get Started Free</a>
+        </div>
+    </div>
+</section>
+
+<script>
+// Animate numbers counting up
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.stat-number');
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-count'));
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.floor(current);
+            }
+        }, 30);
+    });
+});
+</script>
+{% endblock %}

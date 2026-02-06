@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Video - Deepfake Detection{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+  <div class="upload-card animate-fade-in">
+    <div class="card-header">
+      <h2>🎬 Deepfake Video Analyzer</h2>
+      <p class="subtitle">Upload your video file to detect deepfakes using advanced AI.</p>
+    </div>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="upload-area" id="uploadArea" tabindex="0" role="button" aria-label="Drag and drop video or click to upload">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="17 8 12 3 7 8"></polyline>
+          <line x1="12" y1="3" x2="12" y2="15"></line>
+        </svg>
+        <h3>Drag & drop your video here</h3>
+        <p>or click to select a file</p>
+        <p class="upload-hint">Supported formats: MP4, AVI, MOV, MKV, WebM (Max 500MB)</p>
+        <input type="file" id="videoInput" name="video" accept="video/*" style="display:none;" aria-hidden="true"/>
+      </div>
+
+      <div id="fileInfo" class="file-info" style="display:none;">
+        <div class="file-details">
+          <svg class="file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <div>
+            <p class="file-name"><strong id="fileName"></strong></p>
+            <p class="file-size" id="fileSize"></p>
+          </div>
+          <button type="button" class="remove-file" id="removeFile" aria-label="Remove file">×</button>
+        </div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn btn-primary btn-large btn-full-width" disabled>
+        <span>🔍 Analyze Video</span>
+      </button>
+    </form>
+
+    <div id="loadingSpinner" class="loading" style="display:none;" aria-live="assertive" aria-busy="true">
+      <div class="spinner"></div>
+      <p class="loading-text">Processing video...</p>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <p class="loading-subtext">Extracting frames and analyzing with AI models</p>
+    </div>
+
+    <div id="errorMessage" class="alert alert-error" style="display:none;"></div>
+    <div id="resultSection"></div>
+  </div>
+
+  <div class="info-card animate-fade-in-delay-1">
+    <h3>ℹ️ How it works</h3>
+    <ul class="info-list">
+      <li>
+        <span class="info-icon">📤</span>
+        <div>
+          <strong>Upload Video</strong>
+          <p>Support for MP4, AVI, MOV, MKV, WebM formats up to 500MB</p>
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">🤖</span>
+        <div>
+          <strong>AI Analysis</strong>
+          <p>Ensemble models (ResNet50 + EfficientNet) analyze each frame</p>
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">📊</span>
+        <div>
+          <strong>Get Results</strong>
+          <p>Detailed confidence scores and frame-by-frame breakdown</p>
+        </div>
+      </li>
+      <li>
+        <span class="info-icon">📥</span>
+        <div>
+          <strong>Download Report</strong>
+          <p>Export comprehensive analysis as JSON for your records</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  const uploadArea = document.getElementById('uploadArea');
+  const videoInput = document.getElementById('videoInput');
+  const fileInfo = document.getElementById('fileInfo');
+  const fileName = document.getElementById('fileName');
+  const fileSize = document.getElementById('fileSize');
+  const form = document.getElementById('uploadForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const loadingSpinner = document.getElementById('loadingSpinner');
+  const errorMessage = document.getElementById('errorMessage');
+  const removeFile = document.getElementById('removeFile');
+  const progressFill = document.getElementById('progressFill');
+
+  const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB
+
+  // Drag and drop handlers
+  uploadArea.addEventListener('click', () => videoInput.click());
+
+  uploadArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadArea.classList.add('dragover');
+  });
+
+  uploadArea.addEventListener('dragleave', () => {
+    uploadArea.classList.remove('dragover');
+  });
+
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    const files = e.dataTransfer.files;
+    if (files.length > 0) {
+      videoInput.files = files;
+      handleFileSelect();
+    }
+  });
+
+  videoInput.addEventListener('change', handleFileSelect);
+
+  removeFile.addEventListener('click', () => {
+    videoInput.value = '';
+    fileInfo.style.display = 'none';
+    submitBtn.disabled = true;
+    errorMessage.style.display = 'none';
+    clearResults();
+  });
+
+  function handleFileSelect() {
+    const file = videoInput.files[0];
+    if (!file) return;
+
+    // Validate file size
+    if (file.size > MAX_FILE_SIZE) {
+      showError(`File too large! Maximum size is 500MB. Your file is ${(file.size / (1024 * 1024)).toFixed(1)}MB`);
+      videoInput.value = '';
+      return;
+    }
+
+    // Validate file type
+    const validTypes = ['video/mp4', 'video/avi', 'video/quicktime', 'video/x-matroska', 'video/webm', 'video/x-msvideo'];
+    if (!validTypes.includes(file.type) && !file.name.match(/\.(mp4|avi|mov|mkv|webm)$/i)) {
+      showError('Invalid file type! Please upload a video file (MP4, AVI, MOV, MKV, WebM)');
+      videoInput.value = '';
+      return;
+    }
+
+    fileName.textContent = file.name;
+    fileSize.textContent = formatFileSize(file.size);
+    fileInfo.style.display = 'block';
+    submitBtn.disabled = false;
+    errorMessage.style.display = 'none';
+    clearResults();
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  // Simulate progress since real progress is hard to track
+  function simulateProgress() {
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += Math.random() * 10;
+      if (progress >= 95) {
+        clearInterval(interval);
+        progress = 95;
+      }
+      progressFill.style.width = progress + '%';
+    }, 500);
+    return interval;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const file = videoInput.files[0];
+    if (!file) return;
+
+    const formData = new FormData();
+    formData.append('videos', file);
+
+    submitBtn.disabled = true;
+    loadingSpinner.style.display = 'block';
+    errorMessage.style.display = 'none';
+    clearResults();
+
+    const progressInterval = simulateProgress();
+
+    try {
+      // Upload video to backend
+      const response = await fetch('/api/upload', { method: 'POST', body: formData });
+      if (!response.ok) throw new Error('Upload failed');
+      const uploadResult = await response.json();
+      if (!uploadResult.success) throw new Error(uploadResult.error || 'Upload error');
+
+      // Analyze uploaded files
+      const analyzeResponse = await fetch('/api/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ files: uploadResult.files }),
+      });
+      if (!analyzeResponse.ok) throw new Error('Analysis failed');
+      const analyzeResult = await analyzeResponse.json();
+      if (!analyzeResult.success) throw new Error(analyzeResult.error || 'Analysis error');
+
+      clearInterval(progressInterval);
+      progressFill.style.width = '100%';
+      loadingSpinner.style.display = 'none';
+      submitBtn.disabled = false;
+      renderResults(analyzeResult.results);
+    } catch (error) {
+      clearInterval(progressInterval);
+      showError(error.message);
+      loadingSpinner.style.display = 'none';
+      submitBtn.disabled = false;
+    }
+  });
+
+  function showError(message) {
+    errorMessage.textContent = message;
+    errorMessage.style.display = 'block';
+    errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function clearResults() {
+    document.getElementById('resultSection').innerHTML = '';
+  }
+
+  function renderResults(results) {
+    if (!results || results.length === 0) {
+      showError('No analysis results received.');
+      return;
+    }
+    let html = `<h3>Analysis Results:</h3>`;
+    for (const result of results) {
+      html += `<div>
+        <strong>${result.filename}</strong><br>
+        Label: ${result.prediction_label}<br>
+        Confidence: ${(result.confidence * 100).toFixed(2)}%<br>
+        Threat Level: ${result.threat_level}<br>
+        Frames Analyzed: ${result.frame_analysis.total_frames}<br>
+        Suspicious Frames: ${result.frame_analysis.suspicious_frames}
+        <hr>
+      </div>`;
+    }
+    document.getElementById('resultSection').innerHTML = html;
+  }
+</script>
+{% endblock %}

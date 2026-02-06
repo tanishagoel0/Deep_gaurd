@@ -1,0 +1,161 @@
+{
+  "file_id": "ef9744c2-c21f-4632-9f95-b28249b8aa5c",
+  "filename": "video.mp4",
+  "is_deepfake": true,
+  "confidence": 0.5003142615159353,
+  "threat_level": "MEDIUM",
+  "prediction_label": "DEEPFAKE",
+  "frame_analysis": {
+    "total_frames": 30,
+    "suspicious_frames": 18,
+    "frame_confidences": [
+      0.5051183104515076,
+      0.507283091545105,
+      0.5021668076515198,
+      0.49640408158302307,
+      0.5009618997573853,
+      0.5001888871192932,
+      0.5037083029747009,
+      0.5035593509674072,
+      0.5011052489280701,
+      0.4962761104106903,
+      0.49507033824920654,
+      0.5010300874710083,
+      0.500960648059845,
+      0.5031217932701111,
+      0.5043279528617859,
+      0.5044565796852112,
+      0.5041481852531433,
+      0.5105866193771362,
+      0.494329035282135,
+      0.4950581192970276,
+      0.4952712655067444,
+      0.5045166611671448,
+      0.49313482642173767,
+      0.49598562717437744,
+      0.4972824454307556,
+      0.489895761013031,
+      0.4984300136566162,
+      0.4982365667819977,
+      0.5026227235794067,
+      0.5041905045509338
+    ],
+    "suspicious_frame_urls": [
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_0.jpg",
+        "time": "00:00",
+        "confidence": 50.5,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_1.jpg",
+        "time": "00:01",
+        "confidence": 50.7,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_2.jpg",
+        "time": "00:02",
+        "confidence": 50.2,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_4.jpg",
+        "time": "00:04",
+        "confidence": 50.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_5.jpg",
+        "time": "00:05",
+        "confidence": 50.0,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_6.jpg",
+        "time": "00:06",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_7.jpg",
+        "time": "00:07",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_8.jpg",
+        "time": "00:08",
+        "confidence": 50.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_11.jpg",
+        "time": "00:11",
+        "confidence": 50.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_12.jpg",
+        "time": "00:12",
+        "confidence": 50.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_13.jpg",
+        "time": "00:13",
+        "confidence": 50.3,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_14.jpg",
+        "time": "00:14",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_15.jpg",
+        "time": "00:15",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_16.jpg",
+        "time": "00:16",
+        "confidence": 50.4,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_17.jpg",
+        "time": "00:17",
+        "confidence": 51.1,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_21.jpg",
+        "time": "00:21",
+        "confidence": 50.5,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_28.jpg",
+        "time": "00:28",
+        "confidence": 50.3,
+        "isFake": true
+      },
+      {
+        "url": "/static/frames/ef9744c2-c21f-4632-9f95-b28249b8aa5c_frame_29.jpg",
+        "time": "00:29",
+        "confidence": 50.4,
+        "isFake": true
+      }
+    ]
+  },
+  "metadata": {
+    "video_duration": 189.2,
+    "fps": 30.0,
+    "resolution": "848x480",
+    "total_frames": 5676
+  },
+  "analysis_timestamp": "2025-11-24T20:33:41.483806"
+}

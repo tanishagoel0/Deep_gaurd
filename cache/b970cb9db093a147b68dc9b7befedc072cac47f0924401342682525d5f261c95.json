@@ -1,0 +1,14 @@
+{
+  "file_id": "d69f694d-b84d-43fc-b3dd-edf2fdb412c3",
+  "filename": "WhatsApp_Image_2026-01-31_at_16.57.05_1.jpeg",
+  "is_deepfake": false,
+  "confidence": 0.47732779383659363,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": "/static/frames/d69f694d-b84d-43fc-b3dd-edf2fdb412c3_heatmap.jpg",
+  "metadata": {
+    "resolution": "1200x1600",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2026-02-01T16:14:23.015898"
+}

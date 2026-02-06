@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+
+{% block title %}Results - Deepfake Detection{% endblock %}
+
+{% block content %}
+<div class="results-section">
+    <div id="resultsContainer" style="display:none;">
+        
+        <!-- Overall Result Card -->
+        <div class="result-card animate-fade-in" id="overallCard">
+            <div class="result-badge-container">
+                <div class="result-badge" id="resultBadge"></div>
+                <div class="threat-level" id="threatLevel"></div>
+            </div>
+            <h2 class="result-title">Overall Result</h2>
+            <div class="result-stats">
+                <div class="stat-box">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-content">
+                        <label>Classification</label>
+                        <span id="classification" class="large-text"></span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <label>Confidence</label>
+                        <span id="confidence" class="large-text"></span>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🎬</div>
+                    <div class="stat-content">
+                        <label>Frames Analyzed</label>
+                        <span id="framesAnalyzed" class="large-text"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confidence Chart -->
+            <div class="chart-container">
+                <h3>Confidence Distribution</h3>
+                <canvas id="confidenceChart"></canvas>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button onclick="downloadReport()" class="btn btn-secondary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download Report
+                </button>
+                <button onclick="location.href='/detect'" class="btn btn-primary">
+                    🔄 Analyze Another Video
+                </button>
+            </div>
+        </div>
+
+        <!-- Video Information Card -->
+        <div class="details-card animate-fade-in-delay-1">
+            <h2>📹 Video Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Filename:</label>
+                    <span id="videoFilename"></span>
+                </div>
+                <div class="info-item">
+                    <label>Duration:</label>
+                    <span id="videoDuration"></span>
+                </div>
+                <div class="info-item">
+                    <label>Resolution:</label>
+                    <span id="videoResolution"></span>
+                </div>
+                <div class="info-item">
+                    <label>FPS:</label>
+                    <span id="videoFps"></span>
+                </div>
+                <div class="info-item">
+                    <label>Total Frames:</label>
+                    <span id="totalFrames"></span>
+                </div>
+                <div class="info-item">
+                    <label>Aggregation Method:</label>
+                    <span id="aggregationMethod"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frame Analysis Card -->
+        <div class="details-card animate-fade-in-delay-2">
+            <h2>📊 Frame-by-Frame Analysis</h2>
+            <p class="card-subtitle">Showing first 10 frames analyzed</p>
+            <div id="framesList" class="frames-grid"></div>
+        </div>
+
+        <!-- Model Details Card -->
+        <div class="details-card animate-fade-in-delay-3">
+            <h2>🤖 Model Details</h2>
+            <div class="model-info">
+                <p><strong>Models Used:</strong> <span id="modelsUsed"></span></p>
+                <p><strong>Frame Interval:</strong> <span id="frameInterval"></span></p>
+                <p><strong>Processing ID:</strong> <span id="processingId"></span></p>
+                <p><strong>Timestamp:</strong> <span id="timestamp"></span></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="loadingMessage" class="text-center">
+        <div class="spinner"></div>
+        <p>Loading results...</p>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<script>
+let resultsData = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+    resultsData = JSON.parse(sessionStorage.getItem('detectionResults'));
+    if (!resultsData) {
+        document.getElementById('loadingMessage').innerHTML = '<p>⚠️ No results found. Please upload a video.</p><a href="/detect" class="btn btn-primary">Upload Video</a>';
+        return;
+    }
+    displayResults(resultsData);
+});
+
+function displayResults(results) {
+    const overall = results.overall_prediction;
+    const frames = results.frame_predictions;
+    const details = results.processing_details;
+    const videoInfo = results.video_info;
+
+    const isDeepfake = overall.is_deepfake;
+    const confidence = overall.confidence;
+    const threatLevel = overall.threat_level || 'UNKNOWN';
+
+    // Set result badge
+    const badgeClass = isDeepfake ? 'badge-danger' : 'badge-success';
+    const badgeText = isDeepfake ? '⚠️ DEEPFAKE DETECTED' : '✅ AUTHENTIC VIDEO';
+    const classification = isDeepfake ? 'DEEPFAKE' : 'AUTHENTIC';
+
+    document.getElementById('resultBadge').className = `badge ${badgeClass}`;
+    document.getElementById('resultBadge').textContent = badgeText;
+    
+    // Set threat level
+    const threatLevelEl = document.getElementById('threatLevel');
+    threatLevelEl.className = `threat-badge threat-${threatLevel.toLowerCase()}`;
+    threatLevelEl.textContent = `Threat Level: ${threatLevel}`;
+
+    document.getElementById('classification').textContent = classification;
+    document.getElementById('confidence').textContent = (confidence * 100).toFixed(1) + '%';
+    document.getElementById('framesAnalyzed').textContent = overall.frames_analyzed;
+
+    // Set video info
+    if (videoInfo) {
+        document.getElementById('videoFilename').textContent = videoInfo.filename || 'N/A';
+        document.getElementById('videoDuration').textContent = videoInfo.duration ? videoInfo.duration + 's' : 'N/A';
+        document.getElementById('videoResolution').textContent = videoInfo.resolution || 'N/A';
+        document.getElementById('videoFps').textContent = videoInfo.fps ? videoInfo.fps + ' fps' : 'N/A';
+        document.getElementById('totalFrames').textContent = videoInfo.total_frames || 'N/A';
+    }
+
+    // Set aggregation method
+    document.getElementById('aggregationMethod').textContent = overall.aggregation_method || 'weighted';
+
+    // Create confidence chart
+    createConfidenceChart(frames);
+
+    // Display frame-by-frame results
+    const framesList = document.getElementById('framesList');
+    frames.forEach(frame => {
+        const div = document.createElement('div');
+        div.className = 'frame-item';
+        const isFake = frame.is_fake;
+        const frameClass = isFake ? 'fake' : 'real';
+        
+        div.innerHTML = `
+            <div class="frame-header">
+                <span class="frame-label">Frame ${frame.frame_id}</span>
+                <span class="frame-result ${frameClass}">${isFake ? '⚠️ FAKE' : '✅ REAL'}</span>
+            </div>
+            <div class="frame-confidence-bar">
+                <div class="confidence-fill ${frameClass}" style="width: ${(frame.confidence * 100).toFixed(0)}%"></div>
+            </div>
+            <div class="frame-stats">
+                <span>Confidence: ${(frame.confidence * 100).toFixed(1)}%</span>
+                ${frame.fake_probability ? `<span>Fake: ${(frame.fake_probability * 100).toFixed(1)}%</span>` : ''}
+            </div>`;
+        framesList.appendChild(div);
+    });
+
+    // Set model details
+    if (details) {
+        document.getElementById('modelsUsed').textContent = details.models_used ? details.models_used.join(', ') : 'N/A';
+        document.getElementById('frameInterval').textContent = details.frame_interval ? `Every ${details.frame_interval} frames` : 'N/A';
+        document.getElementById('processingId').textContent = details.processing_id || 'N/A';
+        document.getElementById('timestamp').textContent = details.timestamp ? new Date(details.timestamp).toLocaleString() : 'N/A';
+    }
+
+    document.getElementById('resultsContainer').style.display = 'block';
+    document.getElementById('loadingMessage').style.display = 'none';
+}
+
+function createConfidenceChart(frames) {
+    const ctx = document.getElementById('confidenceChart').getContext('2d');
+    
+    const labels = frames.map(f => `Frame ${f.frame_id}`);
+    const fakeProbs = frames.map(f => (f.fake_probability * 100).toFixed(1));
+    const realProbs = frames.map(f => (f.real_probability * 100).toFixed(1));
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Fake Probability (%)',
+                    data: fakeProbs,
+                    backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 1
+                },
+                {
+                    label: 'Real Probability (%)',
+                    data: realProbs,
+                    backgroundColor: 'rgba(34, 197, 94, 0.7)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    borderWidth: 1
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.dataset.label + ': ' + context.parsed.y + '%';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function downloadReport() {
+    if (!resultsData) return;
+
+    fetch('/download-report', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(resultsData)
+    })
+    .then(response => response.blob())
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `deepfake_analysis_${Date.now()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    })
+    .catch(error => {
+        alert('Failed to download report: ' + error.message);
+    });
+}
+</script>
+{% endblock %}

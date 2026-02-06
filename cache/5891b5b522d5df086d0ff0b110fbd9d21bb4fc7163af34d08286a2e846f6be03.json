@@ -1,0 +1,14 @@
+{
+  "file_id": "9ffdba75-26c0-4f77-b5f1-ad500fe0296f",
+  "filename": "analysis_text.txt",
+  "is_deepfake": false,
+  "confidence": 0.2237639197122305,
+  "threat_level": "LOW",
+  "prediction_label": "HUMAN WRITTEN",
+  "heatmap_url": null,
+  "metadata": {
+    "type": "Text",
+    "length": "6 chars"
+  },
+  "analysis_timestamp": "2026-02-01T16:15:05.702732"
+}

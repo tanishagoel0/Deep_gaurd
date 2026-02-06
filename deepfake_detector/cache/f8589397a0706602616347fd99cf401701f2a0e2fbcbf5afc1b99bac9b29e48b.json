@@ -1,0 +1,14 @@
+{
+  "file_id": "08181755-9379-4a3f-840e-380886b963b3",
+  "filename": "id_card.jpg",
+  "is_deepfake": false,
+  "confidence": 0.43249058723449707,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": "/static/frames/08181755-9379-4a3f-840e-380886b963b3_heatmap.jpg",
+  "metadata": {
+    "resolution": "1599x1023",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2025-11-30T20:25:29.866558"
+}

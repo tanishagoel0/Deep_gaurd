@@ -1,0 +1,31 @@
+#Core Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+flask-cors==4.0.0
+
+# Deep Learning
+torch==2.1.0
+torchvision==0.16.0
+
+# Computer Vision
+opencv-python==4.8.1.78
+Pillow==10.1.0
+
+# Video Processing
+moviepy==1.0.3
+imageio==2.33.0
+imageio-ffmpeg==0.4.9
+
+# Scientific Computing
+numpy==1.24.3
+scipy==1.11.4
+
+# Utilities
+python-dotenv==1.0.0
+tqdm==4.66.1
+
+# Caching
+diskcache==5.6.3
+
+# Production Server (Optional)
+gunicorn==21.2.0

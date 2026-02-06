@@ -1,0 +1,14 @@
+{
+  "file_id": "c6ba547e-59d9-4b4d-9117-4cf3d9eb7745",
+  "filename": "9417628.jpg",
+  "is_deepfake": true,
+  "confidence": 0.5116236805915833,
+  "threat_level": "MEDIUM",
+  "prediction_label": "DEEPFAKE",
+  "heatmap_url": "/static/frames/c6ba547e-59d9-4b4d-9117-4cf3d9eb7745_heatmap.jpg",
+  "metadata": {
+    "resolution": "1200x675",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2025-12-02T19:33:42.584178"
+}

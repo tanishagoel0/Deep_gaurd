@@ -1,0 +1,14 @@
+{
+  "file_id": "8553a121-19bb-434b-af40-80fe79b60a57",
+  "filename": "analysis_text.txt",
+  "is_deepfake": true,
+  "confidence": 0.9441377844872295,
+  "threat_level": "CRITICAL",
+  "prediction_label": "AI GENERATED",
+  "heatmap_url": null,
+  "metadata": {
+    "type": "Text",
+    "length": "16 chars"
+  },
+  "analysis_timestamp": "2025-11-24T20:29:21.558400"
+}

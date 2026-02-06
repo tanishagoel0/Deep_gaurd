@@ -1,0 +1,14 @@
+{
+  "file_id": "0a79f674-f929-4cad-96e2-4054a5029b70",
+  "filename": "BATMAN.png",
+  "is_deepfake": false,
+  "confidence": 0.49814164638519287,
+  "threat_level": "MEDIUM",
+  "prediction_label": "AUTHENTIC",
+  "heatmap_url": "/static/frames/0a79f674-f929-4cad-96e2-4054a5029b70_heatmap.jpg",
+  "metadata": {
+    "resolution": "1920x1080",
+    "type": "Image"
+  },
+  "analysis_timestamp": "2025-11-20T22:32:34.675999"
+}
